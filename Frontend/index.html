@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Media Forensic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>🛡️ Social Forensic</h2>
+                <p>AI Powered Detection</p>
+            </div>
+
+            <p class="menu-title">WORKSPACE</p>
+
+            <nav>
+                <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+                <button class="nav-link" data-page="email">✉ Email Detection</button>
+                <button class="nav-link" data-page="url">🔗 URL Detection</button>
+                <button class="nav-link" data-page="message">💬 Message Detection</button>
+                <button class="nav-link" data-page="image">🖼 Image Analysis</button>
+             
+                <p class="menu-title">INVESTIGATION</p>
+
+                <button class="nav-link" data-page="timeline">◷ Evidence Timeline</button>
+                <button class="nav-link" data-page="reports">📄 Reports</button>
+                <button class="nav-link" data-page="settings">⚙ Settings</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <h4>🛡 Analyze • Detect • Protect</h4>
+                <p>A safer digital world starts with evidence.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <header class="header">
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>AI-Powered Social Media Forensic</p>
+                </div>
+
+                <div class="header-right">
+                    <input type="search" id="searchInput" placeholder="Search records...">
+                    <button id="themeBtn">☼</button>
+                    <div class="avatar">K</div>
+                </div>
+            </header>
+
+
+            <div class="content">
+
+                <!-- DASHBOARD -->
+                <section class="page active" id="dashboard">
+
+                    <div class="welcome">
+                        <div>
+                            <h1>Forensic Dashboard</h1>
+                            <p>Analyze suspicious digital content and review investigation activity.</p>
+                        </div>
+                        <button class="primary-btn" data-open="email">+ New Analysis</button>
+                    </div>
+
+                    <div class="notice">
+                        ℹ️ Demonstration mode: Results are sample frontend checks, not actual AI predictions.
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat-card blue">
+                            <p>Total Analyses</p>
+                            <h1 id="totalCount">0</h1>
+                        </div>
+
+                        <div class="stat-card green">
+                            <p>Safe</p>
+                            <h1 id="safeCount">0</h1>
+                        </div>
+
+                        <div class="stat-card orange">
+                            <p>Suspicious</p>
+                            <h1 id="suspiciousCount">0</h1>
+                        </div>
+
+                        <div class="stat-card red">
+                            <p>Potentially Fake</p>
+                            <h1 id="fakeCount">0</h1>
+                        </div>
+
+                    </div>
+
+
+                    <h2 class="section-title">⚡ Quick Analysis</h2>
+
+                    <div class="analysis-grid">
+
+                        <button class="analysis-card" data-open="email">
+                            <span>✉️</span>
+                            <h3>Email Detection</h3>
+                            <p>Check suspicious emails and phishing content.</p>
+                        </button>
+
+                        <button class="analysis-card" data-open="url">
+                            <span>🔗</span>
+                            <h3>URL Detection</h3>
+                            <p>Inspect suspicious website links.</p>
+                        </button>
+
+                        <button class="analysis-card" data-open="message">
+                            <span>💬</span>
+                            <h3>Message Detection</h3>
+                            <p>Analyze suspicious messages.</p>
+                        </button>
+
+                        <button class="analysis-card" data-open="image">
+                            <span>🖼️</span>
+                            <h3>Image Analysis</h3>
+                            <p>Upload images for forensic review.</p>
+                        </button>
+
+                       
+
+                    </div>
+
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h2>📄 Recent Analysis</h2>
+                            <button class="text-btn" data-open="timeline">View All →</button>
+                        </div>
+
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Content</th>
+                                        <th>Type</th>
+                                        <th>Date</th>
+                                        <th>Result</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentRecords"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+
+
+                <!-- EMAIL DETECTION -->
+                <section class="page" id="email">
+
+                    <h1>Email Detection</h1>
+                    <p class="subtitle">
+                        Choose how you want to check an email for phishing.
+                    </p>
+
+                    <!-- TWO OPTIONS -->
+                    <div class="email-options">
+
+                        <button type="button" id="gmailTab" class="email-option active">
+                            ✉ Connect Gmail
+                        </button>
+
+                        <button type="button" id="manualTab" class="email-option">
+                            ⌨ Manual Entry
+                        </button>
+
+                    </div>
+
+                    <!-- GMAIL SECTION -->
+                    <div id="gmailSection">
+
+                        <div class="panel form-panel">
+
+                            <h2>✉ Gmail Investigation</h2>
+
+                            <div class="gmail-controls">
+
+                                <button type="button" class="primary-btn" id="connectGmailBtn">
+                                    Connect Gmail
+                                </button>
+
+                                <button type="button" class="primary-btn" id="loadEmailsBtn" hidden>
+                                    Load Emails
+                                </button>
+
+                            </div>
+
+                            <p id="gmailStatus">Gmail is not connected.</p>
+
+                            <div id="gmailEmailList"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MANUAL SECTION -->
+                    <div id="manualSection" style="display:none;">
+
+                        <div class="panel form-panel">
+
+                            <h2>Manual Email Detection</h2>
+
+                            <form id="emailForm">
+
+                                <label>Sender Email</label>
+                                <input type="email" id="sender" placeholder="example@gmail.com" required>
+
+                                <label>Email Subject</label>
+                                <input type="text" id="subject" placeholder="Enter email subject" required>
+
+                                <label>Email Content</label>
+                                <textarea id="emailContent" rows="7" placeholder="Paste email content here..."
+                                    required></textarea>
+
+                                <button type="submit" class="primary-btn">
+                                    Analyze Email
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Gmail Analysis Popup -->
+                    <div id="gmailModal" class="gmail-modal">
+                        <div class="gmail-modal-content">
+
+                            <button type="button" id="closeGmailModal" class="gmail-close">
+                                &times;
+                            </button>
+
+                            <div id="gmailAnalysisResult"></div>
+
+                        </div>
+                    </div>
+            </div>
+
+            </section>
+            <!-- URL DETECTION -->
+            <section class="page" id="url">
+
+                <h1>URL Detection</h1>
+                <p class="subtitle">Inspect suspicious website links.</p>
+
+                <div class="panel form-panel">
+
+                    <h2>🔗 Website Investigation</h2>
+
+                    <form id="urlForm">
+
+                        <label>Enter Website URL</label>
+                        <input type="url" id="urlInput" placeholder="https://example.com" required>
+
+                        <button class="primary-btn" id="checkUrlBtn">Check URL</button>
+                    </form>
+
+                    <div id="urlResult" class="result"></div>
+
+                    <div class="info">
+                        Note: This demonstration checks basic URL patterns only. It does not verify website reputation.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MESSAGE DETECTION -->
+            <section class="page" id="message">
+
+                <h1>Message Detection</h1>
+                <p class="subtitle">Check suspicious social media messages.</p>
+
+                <div class="panel form-panel">
+
+                    <h2>💬 Message Investigation</h2>
+
+                    <form id="messageForm">
+
+                        <label>Select Platform</label>
+                        <select id="platform">
+                            <option>WhatsApp</option>
+                            <option>Instagram</option>
+                            <option>Facebook</option>
+                            <option>SMS</option>
+                            <option>Other</option>
+                        </select>
+
+                        <label>Enter Message</label>
+                        <textarea id="messageInput" rows="7" placeholder="Paste suspicious message..."
+                            required></textarea>
+
+                        <button class="primary-btn">Analyze Message</button>
+
+                    </form>
+
+                    <div id="messageResult" class="result"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- IMAGE ANALYSIS -->
+            <section class="page" id="image">
+
+                <h1>Image Analysis</h1>
+                <p class="subtitle">Upload an image for forensic examination.</p>
+
+                <div class="panel form-panel">
+
+                    <h2>🖼 Image Investigation</h2>
+
+                    <form id="imageForm">
+                        <label>Select Image</label>
+                        <input type="file" id="imageFile" accept="image/*" capture="environment">
+                        <button type="button" id="pasteImageBtn">
+                            Paste Image (Ctrl + V)
+                        </button>
+
+                        <p id="pasteStatus">Copy an image and paste it here.</p>
+                        <div id="imagePreview"></div>
+
+                        <label>Investigation Notes</label>
+                        <textarea id="imageNote" rows="3" placeholder="Enter image details..."></textarea>
+                        <button type="submit" class="primary-btn">
+                            Add Image Evidence
+                        </button>
+                    </form>
+
+                    <div id="imageResult" class="result"></div>
+
+                    <div class="info">
+                        Uploaded images are analyzed by the forensic backend.
+                    </div>
+
+                </div>
+
+            </section>
+          
+
+            <!-- TIMELINE -->
+            <section class="page" id="timeline">
+
+                <h1>Evidence Timeline</h1>
+                <p class="subtitle">Review your investigation history.</p>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Investigation Records</h2>
+                        <button class="danger-btn" id="clearHistory">Clear History</button>
+                    </div>
+
+                    <div id="timelineRecords"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="page" id="reports">
+
+                <h1>Reports</h1>
+                <p class="subtitle">View and export investigation records.</p>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h2>Investigation Report</h2>
+                        <button class="primary-btn" id="downloadReport">Download Report</button>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Case ID</th>
+                                    <th>Content</th>
+                                    <th>Type</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportRecords"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="info">
+                        This is a frontend activity report, not a certified forensic report.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+
+                <h1>Settings</h1>
+                <p class="subtitle">Manage application preferences.</p>
+
+                <div class="panel settings-panel">
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>Change application appearance.</p>
+                        </div>
+                        <input type="checkbox" id="darkMode">
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Application</h3>
+                            <p>AI-Powered Social Media Forensic</p>
+                        </div>
+                        <span class="status">Frontend Demo</span>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Delete History</h3>
+                            <p>Remove locally saved investigation records.</p>
+                        </div>
+                        <button class="danger-btn" id="deleteData">Delete</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+    </div>
+
+    </main>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

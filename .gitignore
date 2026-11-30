@@ -1,0 +1,25 @@
+# Python virtual environment
+Backend/venv/
+**/venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+*.env
+Backend/gmail_token.json
+
+# Temporary files
+Backend/uploads/
+Backend/reports/
+
+# Frontend dependencies
+node_modules/
+Backend/tools/exiftool/
+
+Backend/services/fakeqr.jpg
+Backend/services/offer.jpg
+Backend/services/test.jpg
