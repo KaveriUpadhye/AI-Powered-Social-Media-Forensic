@@ -10,4 +10,4 @@ pillow
 pytesseract
 opencv-python-headless
 pydantic
-google-generativeai
+google-genai
