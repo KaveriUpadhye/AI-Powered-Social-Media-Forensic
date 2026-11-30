@@ -23,3 +23,5 @@ Backend/tools/exiftool/
 Backend/services/fakeqr.jpg
 Backend/services/offer.jpg
 Backend/services/test.jpg
+
+Backend/ml/dataset/meajor_cleaned_preprocessed.csv
