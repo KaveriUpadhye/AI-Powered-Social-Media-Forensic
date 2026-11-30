@@ -11,4 +11,3 @@ pytesseract
 opencv-python-headless
 pydantic
 google-genai
-easyocr
