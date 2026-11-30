@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+requests
+python-multipart
+pillow
+pytesseract
+opencv-python-headless
+pydantic
+google-generativeai
